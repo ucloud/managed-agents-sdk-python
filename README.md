@@ -1,8 +1,8 @@
 # Managed Agents Python SDK
 
-Generated preview **1.0.0a2**, requires Python 3.11+. This is a breaking redesign.
-This version has not been published to PyPI; install this checkout with `python -m pip install .`.
-Package: `umanaged-agents-py`; import: `umanaged_agents`.
+Generated preview **1.0.0a3**, requires Python 3.11+. This is a breaking redesign.
+This proof of concept uses TestPyPI. Install this checkout with `python -m pip install .`.
+Package: `ucloud-managed-agents-sdk-poc`; import: `umanaged_agents`.
 
 ```python
 from umanaged_agents import Client

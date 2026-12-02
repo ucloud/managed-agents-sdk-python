@@ -3,8 +3,8 @@
 requires = ["setuptools==80.9.0"]
 build-backend = "setuptools.build_meta"
 [project]
-name = "umanaged-agents-py"
-version = "1.0.0a2"
+name = "ucloud-managed-agents-sdk-poc"
+version = "1.0.0a3"
 readme = "README.md"
 description = "Generated Managed Agents Python SDK"
 requires-python = ">=3.11"
