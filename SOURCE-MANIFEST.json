@@ -510,6 +510,7 @@
     "sdk/openapi.json": "d61d2a395dfdd6596676c444aea4a79972f3a11832fd13abeba263603e8bb9b1",
     "sdk/python/pyproject.toml": "fbdfa1e57e05b77f6edcdfb65124bf843cafe4c256a4ce1cb51b8c135d0888d3"
   },
+  "gitlabPatPoc": 212,
   "language": "python",
   "sourceCommit": "1876e720a6af46b4cd2953257f982e88a3ae7a4a",
   "sourceRepository": "modelverse2/amanager"
