@@ -7,9 +7,9 @@ import sys
 import time
 import uuid
 from pathlib import Path
-from umanaged_agents import Client
-from umanaged_agents.lifecycle import Turn
-from umanaged_agents.exceptions import ApiException
+from ucloud_managed_agents import Client
+from ucloud_managed_agents.lifecycle import Turn
+from ucloud_managed_agents.exceptions import ApiException
 
 client=Client(api_key=os.environ['MANAGED_AGENTS_API_KEY'],base_url=os.environ['MANAGED_AGENTS_API_URL'])
 STATE_FILE=Path(os.environ.get('MANAGED_AGENTS_STATE','.managed-agents-quickstart.json'))
