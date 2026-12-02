@@ -1,11 +1,11 @@
 # Managed Agents Python SDK
 
-Generated preview **1.0.0a2**, requires Python 3.11+. This is a breaking redesign.
-This version has not been published to PyPI; install this checkout with `python -m pip install .`.
-Package: `umanaged-agents-py`; import: `umanaged_agents`.
+Generated preview **1.0.0a1**, requires Python 3.11+. This is a breaking redesign.
+Install this release from PyPI with `python -m pip install "ucloud-managed-agents==1.0.0a1"`.
+Package: `ucloud-managed-agents`; import: `ucloud_managed_agents`.
 
 ```python
-from umanaged_agents import Client
+from ucloud_managed_agents import Client
 
 with Client() as client:  # MANAGED_AGENTS_API_URL / MANAGED_AGENTS_API_KEY
     models = client.models.list_models()
@@ -13,7 +13,7 @@ with Client() as client:  # MANAGED_AGENTS_API_URL / MANAGED_AGENTS_API_KEY
 ```
 
 Every operation has generated, typed resources and request/response models under
-`umanaged_agents.api` / `umanaged_agents.models`. API methods use OpenAPI operation IDs in snake_case,
+`ucloud_managed_agents.api` / `ucloud_managed_agents.models`. API methods use OpenAPI operation IDs in snake_case,
 for example `client.sessions.create_session(request_session_create=...)`.
 
 ```python
@@ -36,7 +36,7 @@ Neither closing a stream nor a local wait timeout interrupts the remote Turn.
 `client.pages("listEvents", id="session-id", order="asc")` follows contract pagination with loop detection.
 `client.upload_file(path)` sends SHA-256 checked parts; `client.download_file(id, binary_destination)` streams
 bytes to a file-like destination. No HTTP request is automatically replayed. Pass an idempotency key when
-retrying a supported write yourself. HTTP errors use `umanaged_agents.exceptions.ApiException`.
+retrying a supported write yourself. HTTP errors use `ucloud_managed_agents.exceptions.ApiException`.
 
 Only MANAGED_AGENTS_* variables are read. Set MANAGED_AGENTS_CA_FILE for a private CA; TLS verification
 stays enabled. Authentication is never forwarded through redirects. No token-level deltas or async client

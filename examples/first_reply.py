@@ -1,7 +1,7 @@
 import os
 from uuid import uuid4
 
-from umanaged_agents import Client
+from ucloud_managed_agents import Client
 
 
 def main():

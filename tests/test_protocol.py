@@ -11,11 +11,11 @@ from pathlib import Path
 from types import SimpleNamespace
 from urllib.parse import urlsplit, parse_qs
 
-from umanaged_agents import Client
-from umanaged_agents.eventstream import EventStream, StreamProtocolError
-from umanaged_agents.lifecycle import CursorLoop, StreamDisconnected, Turn
-from umanaged_agents.exceptions import ApiException
-from umanaged_agents.models.event_input import EventInput
+from ucloud_managed_agents import Client
+from ucloud_managed_agents.eventstream import EventStream, StreamProtocolError
+from ucloud_managed_agents.lifecycle import CursorLoop, StreamDisconnected, Turn
+from ucloud_managed_agents.exceptions import ApiException
+from ucloud_managed_agents.models.event_input import EventInput
 
 EVENT = {"id":"evt_1", "type":"agent.message", "processed_at":None,
          "input_event_id":"in_1", "content":[{"type":"text", "text":"你好"}]}
@@ -52,7 +52,7 @@ def server(handle):
 
 class Decode(unittest.TestCase):
     def test_boolean_const_response_uses_python_boolean(self):
-        from umanaged_agents.models.response_vault_deleted import ResponseVaultDeleted
+        from ucloud_managed_agents.models.response_vault_deleted import ResponseVaultDeleted
         value = {'id':'vlt_test', 'type':'vault_deleted', 'deleted': True}
         self.assertTrue(ResponseVaultDeleted.from_dict(value).deleted)
         with self.assertRaises(ValueError):
