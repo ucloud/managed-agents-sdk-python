@@ -1,24 +1,15 @@
-name: Build and publish Python SDK
+name: Publish verified Python SDK to PyPI
 
 on:
-  workflow_dispatch:
-    inputs:
-      expected_version:
-        description: Exact version in pyproject.toml
-        required: true
-        type: string
-        default: "1.0.0a2"
-      publish:
-        description: Upload to public PyPI after validation
-        required: true
-        type: boolean
-        default: false
+  push:
+    tags: ['v[0-9]*']
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
-  group: pypi-release
+  group: pypi-release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -29,19 +20,42 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.11"
-      - name: Check requested version
-        env:
-          EXPECTED_VERSION: ${{ inputs.expected_version }}
-        run: |
-          python - <<'PY'
-          import os,tomllib
-          assert os.environ['EXPECTED_VERSION']==tomllib.load(open('pyproject.toml','rb'))['project']['version']
-          PY
       - name: Install packaging tools
         run: python -m pip install build==1.3.0 twine==6.2.0
+      - name: Verify tag, branch and package identity
+        id: source
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          import tomllib
+          from packaging.version import Version
+
+          tag = os.environ["GITHUB_REF_NAME"]
+          match = re.fullmatch(r"v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-alpha\.[1-9][0-9]*)?", tag)
+          if not match:
+              raise SystemExit("Expected a stable or alpha SDK tag")
+          with open("pyproject.toml", "rb") as stream:
+              project = tomllib.load(stream)["project"]
+          if project["name"] != "ucloud-managed-agents" or project["version"] != str(Version(tag)):
+              raise SystemExit("Tag does not match the official package metadata")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print("branch=" + ("dev" if match.group(4) else "main"), file=output)
+          PY
+      - name: Require successful SDK verification on the source branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_BRANCH: ${{ steps.source.outputs.branch }}
+        run: |
+          sha=$(git rev-parse HEAD)
+          git merge-base --is-ancestor "$sha" "refs/remotes/origin/$RELEASE_BRANCH"
+          gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs" \
+            -f branch="$RELEASE_BRANCH" -f event=push -f head_sha="$sha" -f status=success \
+            --jq '.total_count' | awk '$1 > 0 { found=1 } END { exit !found }'
       - name: Build wheel and source distribution
         run: python -m build
       - name: Check distribution metadata
@@ -67,11 +81,9 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: ${{ inputs.publish }}
     needs: build
-    environment: pypi
     permissions:
-      id-token: write
+      contents: read
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -86,4 +98,6 @@ jobs:
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3 (peeled commit, not annotated tag object)
         with:
           packages-dir: release/dist/
+          user: __token__
+          password: ${{ secrets.PYPI_API_TOKEN }}
           attestations: false

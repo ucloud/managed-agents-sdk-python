@@ -3,8 +3,8 @@ import json
 import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from umanaged_agents import ApiClient, Configuration
-from umanaged_agents.api.sessions_api import SessionsApi
+from ucloud_managed_agents import ApiClient, Configuration
+from ucloud_managed_agents.api.sessions_api import SessionsApi
 
 EVENT={"id":"evt_1","type":"agent.message","processed_at":None,"input_event_id":"in_1","content":[{"type":"text","text":"你好"}]}
 class Streaming(unittest.TestCase):
