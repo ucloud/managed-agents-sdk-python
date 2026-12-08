@@ -7,6 +7,16 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** |  | 
 **version** | **int** |  | 
+**type** | **str** |  | [optional] 
+**name** | **str** |  | [optional] 
+**description** | **str** |  | [optional] 
+**system** | **str** |  | [optional] 
+**model** | [**ResponseSessionListDataInnerAgentModel**](ResponseSessionListDataInnerAgentModel.md) |  | [optional] 
+**tools** | **List[object]** |  | [optional] 
+**mcp_servers** | **List[object]** |  | [optional] 
+**skills** | [**List[ResponseSessionListDataInnerAgentSkillsInner]**](ResponseSessionListDataInnerAgentSkillsInner.md) |  | [optional] 
+**workspace_agents_md** | **bool** |  | [optional] 
+**context_management** | **List[object]** |  | [optional] 
 
 ## Example
 

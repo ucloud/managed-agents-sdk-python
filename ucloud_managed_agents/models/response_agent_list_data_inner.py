@@ -45,7 +45,8 @@ class ResponseAgentListDataInner(BaseModel):
     created_by: StrictStr
     created_at: StrictStr
     updated_at: StrictStr
-    __properties: ClassVar[List[str]] = ["id", "type", "version", "name", "description", "system", "model", "tools", "mcp_servers", "skills", "workspace_agents_md", "context_management", "created_by", "created_at", "updated_at"]
+    archived_at: Optional[StrictStr]
+    __properties: ClassVar[List[str]] = ["id", "type", "version", "name", "description", "system", "model", "tools", "mcp_servers", "skills", "workspace_agents_md", "context_management", "created_by", "created_at", "updated_at", "archived_at"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -112,6 +113,11 @@ class ResponseAgentListDataInner(BaseModel):
         if self.system is None and "system" in self.model_fields_set:
             _dict['system'] = None
 
+        # set to None if archived_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.archived_at is None and "archived_at" in self.model_fields_set:
+            _dict['archived_at'] = None
+
         return _dict
 
     @classmethod
@@ -138,7 +144,8 @@ class ResponseAgentListDataInner(BaseModel):
             "context_management": obj.get("context_management"),
             "created_by": obj.get("created_by"),
             "created_at": obj.get("created_at"),
-            "updated_at": obj.get("updated_at")
+            "updated_at": obj.get("updated_at"),
+            "archived_at": obj.get("archived_at")
         })
         return _obj
 

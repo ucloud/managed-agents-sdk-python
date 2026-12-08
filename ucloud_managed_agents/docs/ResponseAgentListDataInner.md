@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **created_by** | **str** |  | 
 **created_at** | **str** |  | 
 **updated_at** | **str** |  | 
+**archived_at** | **str** |  | 
 
 ## Example
 

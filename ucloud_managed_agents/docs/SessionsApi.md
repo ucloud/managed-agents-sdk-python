@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**add_session_resource**](SessionsApi.md#add_session_resource) | **POST** /v1/sessions/{id}/resources | 挂载文件到 Session
 [**cancel_session_task**](SessionsApi.md#cancel_session_task) | **POST** /v1/sessions/{id}/tasks/{task_id}/cancel | 停止后台任务
 [**create_session**](SessionsApi.md#create_session) | **POST** /v1/sessions | 创建 Session
+[**delete_session**](SessionsApi.md#delete_session) | **DELETE** /v1/sessions/{id} | 删除 Session
 [**get_session**](SessionsApi.md#get_session) | **GET** /v1/sessions/{id} | 查询 Session 详情
 [**get_session_task**](SessionsApi.md#get_session_task) | **GET** /v1/sessions/{id}/tasks/{task_id} | 查询后台任务
 [**get_session_usage**](SessionsApi.md#get_session_usage) | **GET** /v1/sessions/{id}/usage | 查询 Session 用量
@@ -284,6 +285,93 @@ Name | Type | Description  | Notes
 **404** | Managed Agents API 错误 |  -  |
 **409** | Managed Agents API 错误 |  -  |
 **429** | Managed Agents API 错误 |  -  |
+**0** | 其他 Managed Agents API 错误 |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **delete_session**
+> ResponseSessionDeleted delete_session(id, idempotency_key=idempotency_key)
+
+删除 Session
+
+DELETE /v1/sessions/:id：删除已归档的 Session。
+
+### Example
+
+* Api Key Authentication (ApiKey):
+
+```python
+import ucloud_managed_agents
+from ucloud_managed_agents.models.response_session_deleted import ResponseSessionDeleted
+from ucloud_managed_agents.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://console.amanager.cn
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ucloud_managed_agents.Configuration(
+    host = "https://console.amanager.cn"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKey
+configuration.api_key['ApiKey'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKey'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with ucloud_managed_agents.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ucloud_managed_agents.SessionsApi(api_client)
+    id = 'id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str |  (optional)
+
+    try:
+        # 删除 Session
+        api_response = api_instance.delete_session(id, idempotency_key=idempotency_key)
+        print("The response of SessionsApi->delete_session:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling SessionsApi->delete_session: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **idempotency_key** | **str**|  | [optional] 
+
+### Return type
+
+[**ResponseSessionDeleted**](ResponseSessionDeleted.md)
+
+### Authorization
+
+[ApiKey](../README.md#ApiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | 删除 Session |  * request-id -  <br>  |
+**401** | Managed Agents API 错误 |  -  |
+**403** | Managed Agents API 错误 |  -  |
+**404** | Managed Agents API 错误 |  -  |
+**409** | Managed Agents API 错误 |  -  |
+**410** | Managed Agents API 错误 |  -  |
 **0** | 其他 Managed Agents API 错误 |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
