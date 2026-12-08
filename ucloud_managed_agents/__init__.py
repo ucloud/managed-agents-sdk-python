@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.0.0a4"
+__version__ = "1.0.0a5"
 
 # Define package exports
 __all__ = [
@@ -130,6 +130,7 @@ __all__ = [
     "RequestUploadCreate",
     "RequestVaultCreate",
     "ResponseAgent",
+    "ResponseAgentDeleted",
     "ResponseAgentList",
     "ResponseAgentListDataInner",
     "ResponseAgentListDataInnerModel",
@@ -174,9 +175,12 @@ __all__ = [
     "ResponseModelListDataInnerPricingInner",
     "ResponseModelListDataInnerPricingInnerRatesInner",
     "ResponseSession",
+    "ResponseSessionDeleted",
     "ResponseSessionList",
     "ResponseSessionListDataInner",
     "ResponseSessionListDataInnerAgent",
+    "ResponseSessionListDataInnerAgentModel",
+    "ResponseSessionListDataInnerAgentSkillsInner",
     "ResponseSessionListDataInnerEnvironment",
     "ResponseSessionListDataInnerEnvironmentLastErrorDetails",
     "ResponseSessionListDataInnerEnvironmentLastErrorDetailsInitialization",
@@ -366,6 +370,7 @@ from ucloud_managed_agents.models.request_storage_binding_credentials import Req
 from ucloud_managed_agents.models.request_upload_create import RequestUploadCreate as RequestUploadCreate
 from ucloud_managed_agents.models.request_vault_create import RequestVaultCreate as RequestVaultCreate
 from ucloud_managed_agents.models.response_agent import ResponseAgent as ResponseAgent
+from ucloud_managed_agents.models.response_agent_deleted import ResponseAgentDeleted as ResponseAgentDeleted
 from ucloud_managed_agents.models.response_agent_list import ResponseAgentList as ResponseAgentList
 from ucloud_managed_agents.models.response_agent_list_data_inner import ResponseAgentListDataInner as ResponseAgentListDataInner
 from ucloud_managed_agents.models.response_agent_list_data_inner_model import ResponseAgentListDataInnerModel as ResponseAgentListDataInnerModel
@@ -410,9 +415,12 @@ from ucloud_managed_agents.models.response_model_list_data_inner import Response
 from ucloud_managed_agents.models.response_model_list_data_inner_pricing_inner import ResponseModelListDataInnerPricingInner as ResponseModelListDataInnerPricingInner
 from ucloud_managed_agents.models.response_model_list_data_inner_pricing_inner_rates_inner import ResponseModelListDataInnerPricingInnerRatesInner as ResponseModelListDataInnerPricingInnerRatesInner
 from ucloud_managed_agents.models.response_session import ResponseSession as ResponseSession
+from ucloud_managed_agents.models.response_session_deleted import ResponseSessionDeleted as ResponseSessionDeleted
 from ucloud_managed_agents.models.response_session_list import ResponseSessionList as ResponseSessionList
 from ucloud_managed_agents.models.response_session_list_data_inner import ResponseSessionListDataInner as ResponseSessionListDataInner
 from ucloud_managed_agents.models.response_session_list_data_inner_agent import ResponseSessionListDataInnerAgent as ResponseSessionListDataInnerAgent
+from ucloud_managed_agents.models.response_session_list_data_inner_agent_model import ResponseSessionListDataInnerAgentModel as ResponseSessionListDataInnerAgentModel
+from ucloud_managed_agents.models.response_session_list_data_inner_agent_skills_inner import ResponseSessionListDataInnerAgentSkillsInner as ResponseSessionListDataInnerAgentSkillsInner
 from ucloud_managed_agents.models.response_session_list_data_inner_environment import ResponseSessionListDataInnerEnvironment as ResponseSessionListDataInnerEnvironment
 from ucloud_managed_agents.models.response_session_list_data_inner_environment_last_error_details import ResponseSessionListDataInnerEnvironmentLastErrorDetails as ResponseSessionListDataInnerEnvironmentLastErrorDetails
 from ucloud_managed_agents.models.response_session_list_data_inner_environment_last_error_details_initialization import ResponseSessionListDataInnerEnvironmentLastErrorDetailsInitialization as ResponseSessionListDataInnerEnvironmentLastErrorDetailsInitialization

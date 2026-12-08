@@ -17,9 +17,11 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from ucloud_managed_agents.models.response_session_list_data_inner_agent_model import ResponseSessionListDataInnerAgentModel
+from ucloud_managed_agents.models.response_session_list_data_inner_agent_skills_inner import ResponseSessionListDataInnerAgentSkillsInner
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,8 +32,28 @@ class ResponseSessionListDataInnerAgent(BaseModel):
     """ # noqa: E501
     id: StrictStr
     version: Annotated[int, Field(le=9007199254740991, strict=True, ge=-9007199254740991)]
+    type: Optional[StrictStr] = None
+    name: Optional[StrictStr] = None
+    description: Optional[StrictStr] = None
+    system: Optional[StrictStr] = None
+    model: Optional[ResponseSessionListDataInnerAgentModel] = None
+    tools: Optional[List[Any]] = None
+    mcp_servers: Optional[List[Any]] = None
+    skills: Optional[List[ResponseSessionListDataInnerAgentSkillsInner]] = None
+    workspace_agents_md: Optional[StrictBool] = None
+    context_management: Optional[List[Any]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "version"]
+    __properties: ClassVar[List[str]] = ["id", "version", "type", "name", "description", "system", "model", "tools", "mcp_servers", "skills", "workspace_agents_md", "context_management"]
+
+    @field_validator('type')
+    def type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['agent']):
+            raise ValueError("must be one of enum values ('agent')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -74,10 +96,29 @@ class ResponseSessionListDataInnerAgent(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of model
+        if self.model:
+            _dict['model'] = self.model.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in skills (list)
+        _items = []
+        if self.skills:
+            for _item_skills in self.skills:
+                _items.append(_item_skills.to_dict() if _item_skills is not None else None)
+            _dict['skills'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
+
+        # set to None if description (nullable) is None
+        # and model_fields_set contains the field
+        if self.description is None and "description" in self.model_fields_set:
+            _dict['description'] = None
+
+        # set to None if system (nullable) is None
+        # and model_fields_set contains the field
+        if self.system is None and "system" in self.model_fields_set:
+            _dict['system'] = None
 
         return _dict
 
@@ -92,7 +133,17 @@ class ResponseSessionListDataInnerAgent(BaseModel):
 
         _obj = cls.model_validate({
             "id": obj.get("id"),
-            "version": obj.get("version")
+            "version": obj.get("version"),
+            "type": obj.get("type"),
+            "name": obj.get("name"),
+            "description": obj.get("description"),
+            "system": obj.get("system"),
+            "model": ResponseSessionListDataInnerAgentModel.from_dict(obj["model"]) if obj.get("model") is not None else None,
+            "tools": obj.get("tools"),
+            "mcp_servers": obj.get("mcp_servers"),
+            "skills": [ResponseSessionListDataInnerAgentSkillsInner.from_dict(_item) for _item in obj["skills"]] if obj.get("skills") is not None else None,
+            "workspace_agents_md": obj.get("workspace_agents_md"),
+            "context_management": obj.get("context_management")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
