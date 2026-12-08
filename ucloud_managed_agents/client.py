@@ -4,7 +4,7 @@ import os
 from .api_client import ApiClient
 from .configuration import Configuration
 from .operations import OPERATIONS
-from .lifecycle import Lifecycle
+from .lifecycle import Lifecycle, find_operation
 from . import models
 from .api.agents_api import AgentsApi
 from .api.environments_api import EnvironmentsApi
@@ -20,11 +20,28 @@ from .api.uploads_api import UploadsApi
 from .api.usage_api import UsageApi
 from .api.vaults_api import VaultsApi
 
+class InvalidApiKey(ValueError):
+    """The API key cannot be sent in an HTTP header. The error never contains any part of the key."""
+
+def usable_key(key):
+    text = key.decode('latin-1') if isinstance(key, bytes) else str(key)
+    return text.isascii() and text.isprintable()
+
 class Client(Lifecycle):
+    """Synchronous client. Arguments default to MANAGED_AGENTS_API_URL, MANAGED_AGENTS_API_KEY and MANAGED_AGENTS_CA_FILE.
+
+    Raises InvalidApiKey (a ValueError) if the key has anything but printable ASCII characters and spaces.
+    A valid key is sent unchanged; surrounding whitespace is not trimmed.
+    """
     def __init__(self, base_url=None, api_key=None, ca_file=None):
+        key_source = 'the api_key argument' if api_key else 'the MANAGED_AGENTS_API_KEY environment variable'
         base_url = base_url or os.environ.get('MANAGED_AGENTS_API_URL')
         api_key = api_key or os.environ.get('MANAGED_AGENTS_API_KEY')
         if not base_url or not api_key: raise ValueError('base_url and api_key are required')
+        if not usable_key(api_key):
+            api_key = None  # error monitoring may record the locals of the raising frame
+            raise InvalidApiKey(f'invalid API key from {key_source}: only ASCII characters without control characters '
+                                '(such as line breaks or tabs) are allowed; copy the key again')
         from urllib.parse import urlsplit
         url = urlsplit(base_url)
         if url.scheme not in ('http', 'https') or not url.netloc or url.username or url.password:
@@ -47,8 +64,14 @@ class Client(Lifecycle):
         self.usage = UsageApi(self._api)
         self.vaults = VaultsApi(self._api)
 
+    @staticmethod
+    def operations():
+        """Return the IDs accepted by invoke(), submit() and pages() as a sorted tuple."""
+        return tuple(sorted(OPERATIONS))
+
     def invoke(self, operation, **kwargs):
-        meta = OPERATIONS[operation]
+        """Call an operation by its exact OpenAPI ID, such as 'sendEvent'. Raises UnknownOperation (a KeyError)."""
+        meta = find_operation(operation)
         return getattr(getattr(self, meta['resource']), meta['name'])(**kwargs)
 
     def close(self): self._api.close()
@@ -56,7 +79,8 @@ class Client(Lifecycle):
     def __exit__(self, *_): self.close()
 
     def submit(self, operation, body, **kwargs):
-        meta = OPERATIONS[operation]
+        """Like invoke(), with a dict or model as the JSON body. Raises UnknownOperation (a KeyError)."""
+        meta = find_operation(operation)
         if not meta['body']: raise ValueError('operation does not accept a JSON model')
         kwargs[meta['body']] = getattr(models, meta['body_type']).from_dict(body) if isinstance(body, dict) else body
         return self.invoke(operation, **kwargs)

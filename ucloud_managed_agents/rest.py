@@ -12,6 +12,7 @@
 """  # noqa: E501
 
 
+import contextvars
 import ipaddress
 import io
 import json
@@ -25,6 +26,9 @@ from ucloud_managed_agents.exceptions import ApiException, ApiValueError
 
 SUPPORTED_SOCKS_PROXIES = {"socks5", "socks5h", "socks4", "socks4a"}
 RESTResponseType = urllib3.HTTPResponse
+
+# Internal: caps connecting, in seconds, within a single-number _request_timeout. Set by Turn.wait for its own polls.
+connect_limit = contextvars.ContextVar('connect_limit', default=None)
 
 
 def is_socks_proxy_url(url):
@@ -224,7 +228,7 @@ class RESTClientObject:
         timeout = None
         if _request_timeout:
             if isinstance(_request_timeout, (int, float)):
-                timeout = urllib3.Timeout(total=_request_timeout)
+                timeout = urllib3.Timeout(total=_request_timeout, connect=connect_limit.get())
             elif (
                     isinstance(_request_timeout, tuple)
                     and len(_request_timeout) == 2

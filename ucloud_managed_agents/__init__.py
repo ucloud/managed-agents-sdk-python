@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.0.0a5"
+__version__ = "1.0.0a6"
 
 # Define package exports
 __all__ = [
@@ -493,4 +493,5 @@ from ucloud_managed_agents.models.text_content import TextContent as TextContent
 from ucloud_managed_agents.models.update_skill_request import UpdateSkillRequest as UpdateSkillRequest
 
 
-from ucloud_managed_agents.client import Client
+from ucloud_managed_agents.client import Client, InvalidApiKey
+from ucloud_managed_agents.lifecycle import EventMergeLimitExceeded, TurnWaitTimeout, UnknownOperation
