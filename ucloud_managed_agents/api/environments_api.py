@@ -1236,6 +1236,9 @@ class EnvironmentsApi:
         limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
         page: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=2048)]] = None,
         archived: Optional[StrictStr] = None,
+        offset: Optional[Annotated[int, Field(le=100000, strict=True, ge=0)]] = None,
+        q: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = None,
+        order: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1259,6 +1262,12 @@ class EnvironmentsApi:
         :type page: str
         :param archived:
         :type archived: str
+        :param offset:
+        :type offset: int
+        :param q:
+        :type q: str
+        :param order:
+        :type order: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1285,6 +1294,9 @@ class EnvironmentsApi:
             limit=limit,
             page=page,
             archived=archived,
+            offset=offset,
+            q=q,
+            order=order,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1315,6 +1327,9 @@ class EnvironmentsApi:
         limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
         page: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=2048)]] = None,
         archived: Optional[StrictStr] = None,
+        offset: Optional[Annotated[int, Field(le=100000, strict=True, ge=0)]] = None,
+        q: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = None,
+        order: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1338,6 +1353,12 @@ class EnvironmentsApi:
         :type page: str
         :param archived:
         :type archived: str
+        :param offset:
+        :type offset: int
+        :param q:
+        :type q: str
+        :param order:
+        :type order: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1364,6 +1385,9 @@ class EnvironmentsApi:
             limit=limit,
             page=page,
             archived=archived,
+            offset=offset,
+            q=q,
+            order=order,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1394,6 +1418,9 @@ class EnvironmentsApi:
         limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
         page: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=2048)]] = None,
         archived: Optional[StrictStr] = None,
+        offset: Optional[Annotated[int, Field(le=100000, strict=True, ge=0)]] = None,
+        q: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = None,
+        order: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1417,6 +1444,12 @@ class EnvironmentsApi:
         :type page: str
         :param archived:
         :type archived: str
+        :param offset:
+        :type offset: int
+        :param q:
+        :type q: str
+        :param order:
+        :type order: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1443,6 +1476,9 @@ class EnvironmentsApi:
             limit=limit,
             page=page,
             archived=archived,
+            offset=offset,
+            q=q,
+            order=order,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1468,6 +1504,9 @@ class EnvironmentsApi:
         limit,
         page,
         archived,
+        offset,
+        q,
+        order,
         _request_auth,
         _content_type,
         _headers,
@@ -1501,6 +1540,18 @@ class EnvironmentsApi:
         if archived is not None:
             
             _query_params.append(('archived', archived))
+            
+        if offset is not None:
+            
+            _query_params.append(('offset', offset))
+            
+        if q is not None:
+            
+            _query_params.append(('q', q))
+            
+        if order is not None:
+            
+            _query_params.append(('order', order))
             
         # process the header parameters
         # process the form parameters

@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **data** | [**List[ResponseSkillListDataInner]**](ResponseSkillListDataInner.md) |  | 
 **next_page** | **str** |  | 
+**total_count** | **int** |  | 
 
 ## Example
 
