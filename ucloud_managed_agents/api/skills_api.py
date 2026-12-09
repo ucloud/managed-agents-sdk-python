@@ -2792,6 +2792,8 @@ class SkillsApi:
         limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
         page: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=2048)]] = None,
         source: Optional[StrictStr] = None,
+        offset: Optional[Annotated[int, Field(le=100000, strict=True, ge=0)]] = None,
+        q: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2815,6 +2817,10 @@ class SkillsApi:
         :type page: str
         :param source:
         :type source: str
+        :param offset:
+        :type offset: int
+        :param q:
+        :type q: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2841,6 +2847,8 @@ class SkillsApi:
             limit=limit,
             page=page,
             source=source,
+            offset=offset,
+            q=q,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2871,6 +2879,8 @@ class SkillsApi:
         limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
         page: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=2048)]] = None,
         source: Optional[StrictStr] = None,
+        offset: Optional[Annotated[int, Field(le=100000, strict=True, ge=0)]] = None,
+        q: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2894,6 +2904,10 @@ class SkillsApi:
         :type page: str
         :param source:
         :type source: str
+        :param offset:
+        :type offset: int
+        :param q:
+        :type q: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2920,6 +2934,8 @@ class SkillsApi:
             limit=limit,
             page=page,
             source=source,
+            offset=offset,
+            q=q,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2950,6 +2966,8 @@ class SkillsApi:
         limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
         page: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=2048)]] = None,
         source: Optional[StrictStr] = None,
+        offset: Optional[Annotated[int, Field(le=100000, strict=True, ge=0)]] = None,
+        q: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2973,6 +2991,10 @@ class SkillsApi:
         :type page: str
         :param source:
         :type source: str
+        :param offset:
+        :type offset: int
+        :param q:
+        :type q: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2999,6 +3021,8 @@ class SkillsApi:
             limit=limit,
             page=page,
             source=source,
+            offset=offset,
+            q=q,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3024,6 +3048,8 @@ class SkillsApi:
         limit,
         page,
         source,
+        offset,
+        q,
         _request_auth,
         _content_type,
         _headers,
@@ -3057,6 +3083,14 @@ class SkillsApi:
         if source is not None:
             
             _query_params.append(('source', source))
+            
+        if offset is not None:
+            
+            _query_params.append(('offset', offset))
+            
+        if q is not None:
+            
+            _query_params.append(('q', q))
             
         # process the header parameters
         # process the form parameters

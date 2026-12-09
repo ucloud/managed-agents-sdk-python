@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from ucloud_managed_agents.models.response_skill_list_data_inner import ResponseSkillListDataInner
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,8 +31,9 @@ class ResponseSkillList(BaseModel):
     """ # noqa: E501
     data: List[ResponseSkillListDataInner]
     next_page: Optional[StrictStr]
+    total_count: Annotated[int, Field(le=9007199254740991, strict=True, ge=-9007199254740991)]
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["data", "next_page"]
+    __properties: ClassVar[List[str]] = ["data", "next_page", "total_count"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -103,7 +105,8 @@ class ResponseSkillList(BaseModel):
 
         _obj = cls.model_validate({
             "data": [ResponseSkillListDataInner.from_dict(_item) for _item in obj["data"]] if obj.get("data") is not None else None,
-            "next_page": obj.get("next_page")
+            "next_page": obj.get("next_page"),
+            "total_count": obj.get("total_count")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
