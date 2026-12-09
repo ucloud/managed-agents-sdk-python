@@ -3,12 +3,12 @@
 requires = ["setuptools==80.9.0"]
 build-backend = "setuptools.build_meta"
 [project]
-name = "umanaged-agents-py"
-version = "1.0.0a2"
+name = "ucloud-managed-agents"
+version = "1.0.0a6"
 readme = "README.md"
 description = "Generated Managed Agents Python SDK"
 requires-python = ">=3.11"
 dependencies = ["certifi>=2026.10.23", "urllib3>=2.7,<3", "python-dateutil>=2.8.2", "pydantic>=2.11,<3", "typing-extensions>=4.7.1"]
 license = { text = "Proprietary" }
 [tool.setuptools.packages.find]
-include = ["umanaged_agents*"]
+include = ["ucloud_managed_agents*"]
