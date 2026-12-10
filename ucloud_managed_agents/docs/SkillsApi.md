@@ -799,7 +799,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_skills**
-> ResponseSkillList list_skills(limit=limit, page=page, source=source, offset=offset, q=q)
+> ResponseSkillList list_skills(limit=limit, page=page, source=source, offset=offset, q=q, order=order)
 
 查询 Skill 列表
 
@@ -841,10 +841,11 @@ with ucloud_managed_agents.ApiClient(configuration) as api_client:
     source = 'custom' # str |  (optional) (default to 'custom')
     offset = 56 # int |  (optional)
     q = 'q_example' # str |  (optional)
+    order = 'order_example' # str |  (optional)
 
     try:
         # 查询 Skill 列表
-        api_response = api_instance.list_skills(limit=limit, page=page, source=source, offset=offset, q=q)
+        api_response = api_instance.list_skills(limit=limit, page=page, source=source, offset=offset, q=q, order=order)
         print("The response of SkillsApi->list_skills:\n")
         pprint(api_response)
     except Exception as e:
@@ -863,6 +864,7 @@ Name | Type | Description  | Notes
  **source** | **str**|  | [optional] [default to &#39;custom&#39;]
  **offset** | **int**|  | [optional] 
  **q** | **str**|  | [optional] 
+ **order** | **str**|  | [optional] 
 
 ### Return type
 

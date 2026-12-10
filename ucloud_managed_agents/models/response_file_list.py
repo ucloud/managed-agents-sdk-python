@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from ucloud_managed_agents.models.response_file_list_data_inner import ResponseFileListDataInner
 from typing import Optional, Set
 from typing_extensions import Self
@@ -32,8 +33,9 @@ class ResponseFileList(BaseModel):
     has_more: StrictBool
     first_id: Optional[StrictStr]
     last_id: Optional[StrictStr]
+    total_count: Annotated[int, Field(le=9007199254740991, strict=True, ge=-9007199254740991)]
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["data", "has_more", "first_id", "last_id"]
+    __properties: ClassVar[List[str]] = ["data", "has_more", "first_id", "last_id", "total_count"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -112,7 +114,8 @@ class ResponseFileList(BaseModel):
             "data": [ResponseFileListDataInner.from_dict(_item) for _item in obj["data"]] if obj.get("data") is not None else None,
             "has_more": obj.get("has_more"),
             "first_id": obj.get("first_id"),
-            "last_id": obj.get("last_id")
+            "last_id": obj.get("last_id"),
+            "total_count": obj.get("total_count")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

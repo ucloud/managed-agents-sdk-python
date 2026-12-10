@@ -437,7 +437,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_files**
-> ResponseFileList list_files(limit=limit, scope_id=scope_id, after_id=after_id, own_key=own_key)
+> ResponseFileList list_files(limit=limit, scope_id=scope_id, after_id=after_id, own_key=own_key, offset=offset, q=q, order=order, origin=origin)
 
 查询文件列表
 
@@ -478,10 +478,14 @@ with ucloud_managed_agents.ApiClient(configuration) as api_client:
     scope_id = 'scope_id_example' # str |  (optional)
     after_id = 'after_id_example' # str |  (optional)
     own_key = 'false' # str |  (optional) (default to 'false')
+    offset = 56 # int |  (optional)
+    q = 'q_example' # str |  (optional)
+    order = 'order_example' # str |  (optional)
+    origin = 'origin_example' # str |  (optional)
 
     try:
         # 查询文件列表
-        api_response = api_instance.list_files(limit=limit, scope_id=scope_id, after_id=after_id, own_key=own_key)
+        api_response = api_instance.list_files(limit=limit, scope_id=scope_id, after_id=after_id, own_key=own_key, offset=offset, q=q, order=order, origin=origin)
         print("The response of FilesApi->list_files:\n")
         pprint(api_response)
     except Exception as e:
@@ -499,6 +503,10 @@ Name | Type | Description  | Notes
  **scope_id** | **str**|  | [optional] 
  **after_id** | **str**|  | [optional] 
  **own_key** | **str**|  | [optional] [default to &#39;false&#39;]
+ **offset** | **int**|  | [optional] 
+ **q** | **str**|  | [optional] 
+ **order** | **str**|  | [optional] 
+ **origin** | **str**|  | [optional] 
 
 ### Return type
 
@@ -518,6 +526,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | 查询文件列表 |  * request-id -  <br>  |
+**400** | Managed Agents API 错误 |  -  |
 **401** | Managed Agents API 错误 |  -  |
 **403** | Managed Agents API 错误 |  -  |
 **404** | Managed Agents API 错误 |  -  |

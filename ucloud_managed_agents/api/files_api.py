@@ -1476,6 +1476,10 @@ class FilesApi:
         scope_id: Optional[StrictStr] = None,
         after_id: Optional[StrictStr] = None,
         own_key: Optional[StrictStr] = None,
+        offset: Optional[Annotated[int, Field(le=100000, strict=True, ge=0)]] = None,
+        q: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = None,
+        order: Optional[StrictStr] = None,
+        origin: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1501,6 +1505,14 @@ class FilesApi:
         :type after_id: str
         :param own_key:
         :type own_key: str
+        :param offset:
+        :type offset: int
+        :param q:
+        :type q: str
+        :param order:
+        :type order: str
+        :param origin:
+        :type origin: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1528,6 +1540,10 @@ class FilesApi:
             scope_id=scope_id,
             after_id=after_id,
             own_key=own_key,
+            offset=offset,
+            q=q,
+            order=order,
+            origin=origin,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1536,6 +1552,7 @@ class FilesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ResponseFileList",
+            '400': "Error",
             '401': "Error",
             '403': "Error",
             '404': "Error",
@@ -1559,6 +1576,10 @@ class FilesApi:
         scope_id: Optional[StrictStr] = None,
         after_id: Optional[StrictStr] = None,
         own_key: Optional[StrictStr] = None,
+        offset: Optional[Annotated[int, Field(le=100000, strict=True, ge=0)]] = None,
+        q: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = None,
+        order: Optional[StrictStr] = None,
+        origin: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1584,6 +1605,14 @@ class FilesApi:
         :type after_id: str
         :param own_key:
         :type own_key: str
+        :param offset:
+        :type offset: int
+        :param q:
+        :type q: str
+        :param order:
+        :type order: str
+        :param origin:
+        :type origin: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1611,6 +1640,10 @@ class FilesApi:
             scope_id=scope_id,
             after_id=after_id,
             own_key=own_key,
+            offset=offset,
+            q=q,
+            order=order,
+            origin=origin,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1619,6 +1652,7 @@ class FilesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ResponseFileList",
+            '400': "Error",
             '401': "Error",
             '403': "Error",
             '404': "Error",
@@ -1642,6 +1676,10 @@ class FilesApi:
         scope_id: Optional[StrictStr] = None,
         after_id: Optional[StrictStr] = None,
         own_key: Optional[StrictStr] = None,
+        offset: Optional[Annotated[int, Field(le=100000, strict=True, ge=0)]] = None,
+        q: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = None,
+        order: Optional[StrictStr] = None,
+        origin: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1667,6 +1705,14 @@ class FilesApi:
         :type after_id: str
         :param own_key:
         :type own_key: str
+        :param offset:
+        :type offset: int
+        :param q:
+        :type q: str
+        :param order:
+        :type order: str
+        :param origin:
+        :type origin: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1694,6 +1740,10 @@ class FilesApi:
             scope_id=scope_id,
             after_id=after_id,
             own_key=own_key,
+            offset=offset,
+            q=q,
+            order=order,
+            origin=origin,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1702,6 +1752,7 @@ class FilesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ResponseFileList",
+            '400': "Error",
             '401': "Error",
             '403': "Error",
             '404': "Error",
@@ -1720,6 +1771,10 @@ class FilesApi:
         scope_id,
         after_id,
         own_key,
+        offset,
+        q,
+        order,
+        origin,
         _request_auth,
         _content_type,
         _headers,
@@ -1757,6 +1812,22 @@ class FilesApi:
         if own_key is not None:
             
             _query_params.append(('own_key', own_key))
+            
+        if offset is not None:
+            
+            _query_params.append(('offset', offset))
+            
+        if q is not None:
+            
+            _query_params.append(('q', q))
+            
+        if order is not None:
+            
+            _query_params.append(('order', order))
+            
+        if origin is not None:
+            
+            _query_params.append(('origin', origin))
             
         # process the header parameters
         # process the form parameters
