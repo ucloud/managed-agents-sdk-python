@@ -1239,6 +1239,7 @@ class EnvironmentsApi:
         offset: Optional[Annotated[int, Field(le=100000, strict=True, ge=0)]] = None,
         q: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = None,
         order: Optional[StrictStr] = None,
+        is_base: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1268,6 +1269,8 @@ class EnvironmentsApi:
         :type q: str
         :param order:
         :type order: str
+        :param is_base:
+        :type is_base: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1297,6 +1300,7 @@ class EnvironmentsApi:
             offset=offset,
             q=q,
             order=order,
+            is_base=is_base,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1330,6 +1334,7 @@ class EnvironmentsApi:
         offset: Optional[Annotated[int, Field(le=100000, strict=True, ge=0)]] = None,
         q: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = None,
         order: Optional[StrictStr] = None,
+        is_base: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1359,6 +1364,8 @@ class EnvironmentsApi:
         :type q: str
         :param order:
         :type order: str
+        :param is_base:
+        :type is_base: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1388,6 +1395,7 @@ class EnvironmentsApi:
             offset=offset,
             q=q,
             order=order,
+            is_base=is_base,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1421,6 +1429,7 @@ class EnvironmentsApi:
         offset: Optional[Annotated[int, Field(le=100000, strict=True, ge=0)]] = None,
         q: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = None,
         order: Optional[StrictStr] = None,
+        is_base: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1450,6 +1459,8 @@ class EnvironmentsApi:
         :type q: str
         :param order:
         :type order: str
+        :param is_base:
+        :type is_base: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1479,6 +1490,7 @@ class EnvironmentsApi:
             offset=offset,
             q=q,
             order=order,
+            is_base=is_base,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1507,6 +1519,7 @@ class EnvironmentsApi:
         offset,
         q,
         order,
+        is_base,
         _request_auth,
         _content_type,
         _headers,
@@ -1552,6 +1565,10 @@ class EnvironmentsApi:
         if order is not None:
             
             _query_params.append(('order', order))
+            
+        if is_base is not None:
+            
+            _query_params.append(('is_base', is_base))
             
         # process the header parameters
         # process the form parameters

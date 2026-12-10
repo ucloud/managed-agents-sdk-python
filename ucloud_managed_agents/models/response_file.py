@@ -59,8 +59,8 @@ class ResponseFile(BaseModel):
     @field_validator('origin')
     def origin_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['upload', 'workcopy', 'artifact']):
-            raise ValueError("must be one of enum values ('upload', 'workcopy', 'artifact')")
+        if value not in set(['upload', 'workcopy', 'artifact', 'spill']):
+            raise ValueError("must be one of enum values ('upload', 'workcopy', 'artifact', 'spill')")
         return value
 
     model_config = ConfigDict(

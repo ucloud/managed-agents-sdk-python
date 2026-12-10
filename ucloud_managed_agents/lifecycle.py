@@ -80,6 +80,8 @@ class Lifecycle:
             if cursor in seen: raise CursorLoop('repeated cursor')
             seen.add(cursor)
             kwargs[info['parameters'][meta['request']]] = cursor
+            # offset only places the first page; the cursor carries on from there and the API refuses both together.
+            if 'offset' in info['parameters']: kwargs.pop(info['parameters']['offset'], None)
 
     def follow(self, session_id, *, reconnects=0, max_seen=100000):
         """先建流、再补读；接受相同 ID 的处理状态更新，传输断开可有界恢复。

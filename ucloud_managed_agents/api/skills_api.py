@@ -2794,6 +2794,7 @@ class SkillsApi:
         source: Optional[StrictStr] = None,
         offset: Optional[Annotated[int, Field(le=100000, strict=True, ge=0)]] = None,
         q: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = None,
+        order: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2821,6 +2822,8 @@ class SkillsApi:
         :type offset: int
         :param q:
         :type q: str
+        :param order:
+        :type order: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2849,6 +2852,7 @@ class SkillsApi:
             source=source,
             offset=offset,
             q=q,
+            order=order,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2881,6 +2885,7 @@ class SkillsApi:
         source: Optional[StrictStr] = None,
         offset: Optional[Annotated[int, Field(le=100000, strict=True, ge=0)]] = None,
         q: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = None,
+        order: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2908,6 +2913,8 @@ class SkillsApi:
         :type offset: int
         :param q:
         :type q: str
+        :param order:
+        :type order: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2936,6 +2943,7 @@ class SkillsApi:
             source=source,
             offset=offset,
             q=q,
+            order=order,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2968,6 +2976,7 @@ class SkillsApi:
         source: Optional[StrictStr] = None,
         offset: Optional[Annotated[int, Field(le=100000, strict=True, ge=0)]] = None,
         q: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = None,
+        order: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2995,6 +3004,8 @@ class SkillsApi:
         :type offset: int
         :param q:
         :type q: str
+        :param order:
+        :type order: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3023,6 +3034,7 @@ class SkillsApi:
             source=source,
             offset=offset,
             q=q,
+            order=order,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3050,6 +3062,7 @@ class SkillsApi:
         source,
         offset,
         q,
+        order,
         _request_auth,
         _content_type,
         _headers,
@@ -3091,6 +3104,10 @@ class SkillsApi:
         if q is not None:
             
             _query_params.append(('q', q))
+            
+        if order is not None:
+            
+            _query_params.append(('order', order))
             
         # process the header parameters
         # process the form parameters

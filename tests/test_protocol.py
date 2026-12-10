@@ -138,6 +138,34 @@ class HTTP(unittest.TestCase):
         with server(lambda h,_:h.reply({'data':[],'next_page':'same'})) as url, Client(url,'test') as c:
             with self.assertRaises(CursorLoop): list(c.pages('listEvents',id='s'))
 
+    def test_paging_from_an_offset_sends_it_once(self):
+        # The server refuses offset together with the cursor (after_id for files, page elsewhere), as the API does.
+        rows=['a','b','c','d','e']
+        def item(op,i):
+            if op=='listFiles':
+                return dict(id=i,type='file',filename=i,mime_type='text/plain',size_bytes=1,sha256='h',own_key=True,session_id=None,
+                            origin='upload',input_event_id=None,downloadable=True,created_by='u',created_at='2030-01-01T00:00:00Z',expires_at=None)
+            return dict(id=i,display_title=i,name=None,description=None,source_type='custom',latest_version='1',protection_enabled=False,
+                        publication_count=0,updated_at='2030-01-01T00:00:00Z')
+        for op,path,cursor in (('listFiles','/v1/files','after_id'),('listSkills','/v1/skills','page')):
+            seen=[]
+            def handle(h,_,path=path,cursor=cursor,op=op):
+                q={k:v[0] for k,v in parse_qs(urlsplit(h.path).query).items()}; seen.append(q)
+                if urlsplit(h.path).path!=path: return h.reply({'error':{'type':'not_found','message':'x'}},404)
+                if 'offset' in q and cursor in q: return h.reply({'error':{'type':'invalid_request_error','message':'offset and cursor'}},400)
+                start=int(q['offset']) if 'offset' in q else rows.index(q[cursor])+1 if cursor in q else 0
+                part=rows[start:start+int(q['limit'])]; more=start+len(part)<len(rows)
+                body={'data':[item(op,i) for i in part]}
+                if cursor=='after_id': body.update(has_more=more,first_id=part[0] if part else None,last_id=part[-1] if part else None,total_count=len(rows))
+                else: body.update(next_page=part[-1] if more else None,total_count=len(rows))
+                h.reply(body)
+            with server(handle) as url, Client(url,'test') as c:
+                got=[x.id for x in c.pages(op,offset=1,limit=2,order='desc',q='r')]
+            self.assertEqual(got,['b','c','d','e'],op)
+            self.assertEqual([q.get('offset') for q in seen],['1',None],op)
+            self.assertEqual([q.get(cursor) for q in seen],[None,'c'],op)
+            self.assertTrue(all(q.get('order')=='desc' and q.get('q')=='r' and q.get('limit')=='2' for q in seen),(op,seen))
+
     def test_follow_stream_first_merge_update_and_reconnect(self):
         order=[]; streams=0
         def handle(h,_):

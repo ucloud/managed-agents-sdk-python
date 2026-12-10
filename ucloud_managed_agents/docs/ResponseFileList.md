@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **has_more** | **bool** |  | 
 **first_id** | **str** |  | 
 **last_id** | **str** |  | 
+**total_count** | **int** |  | 
 
 ## Example
 

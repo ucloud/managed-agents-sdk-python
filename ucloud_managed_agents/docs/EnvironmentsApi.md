@@ -357,7 +357,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_environments**
-> ResponseEnvironmentList list_environments(limit=limit, page=page, archived=archived, offset=offset, q=q, order=order)
+> ResponseEnvironmentList list_environments(limit=limit, page=page, archived=archived, offset=offset, q=q, order=order, is_base=is_base)
 
 查询环境列表
 
@@ -400,10 +400,11 @@ with ucloud_managed_agents.ApiClient(configuration) as api_client:
     offset = 56 # int |  (optional)
     q = 'q_example' # str |  (optional)
     order = 'order_example' # str |  (optional)
+    is_base = 'is_base_example' # str |  (optional)
 
     try:
         # 查询环境列表
-        api_response = api_instance.list_environments(limit=limit, page=page, archived=archived, offset=offset, q=q, order=order)
+        api_response = api_instance.list_environments(limit=limit, page=page, archived=archived, offset=offset, q=q, order=order, is_base=is_base)
         print("The response of EnvironmentsApi->list_environments:\n")
         pprint(api_response)
     except Exception as e:
@@ -423,6 +424,7 @@ Name | Type | Description  | Notes
  **offset** | **int**|  | [optional] 
  **q** | **str**|  | [optional] 
  **order** | **str**|  | [optional] 
+ **is_base** | **str**|  | [optional] 
 
 ### Return type
 
