@@ -521,12 +521,12 @@
     "sdk/codegen/v2/templates/python/sdk_version.mustache": "128bdb5fb9bb6f15103996baacebbd4496b4f6acd4dbda8af93ea828c4f3cf5b",
     "sdk/codegen/v2/templates/python/test_protocol.mustache": "69650afb6c46f7de09ef6a47e033b2abca9a2471f07b18cceca54016fb4df880",
     "sdk/codegen/v2/templates/python/test_stream.mustache": "4ef588c8f25071f699e0d7e03e550efbc47ed592a694fcb09bf27e4aeeb1b96a",
-    "sdk/official-release.json": "eb87ca2270e953ef0ef1ff5442c0b8b7acf643532146f69ba296a8b610f17f6b",
+    "sdk/official-release.json": "f32407e707aa7087028600ccc9437114879d89fd09e78e894f5a3f17fc71ece6",
     "sdk/openapi.json": "22e3e2ea5caedde9ce2dab8ed4a35927a7dee6ac52617b30d51f586c31d29d57",
     "sdk/python/pyproject.toml": "76a1901c553368cf22fbc2d97e9826ee3b443762d902c72a4ba2bb1357c4c25c"
   },
   "language": "python",
-  "officialVersion": "1.0.0-alpha.9",
-  "sourceCommit": "2b37226eeeb5389df09b3fd89c83245e83c4d1e8",
+  "officialVersion": "1.1.0-alpha.1",
+  "sourceCommit": "847bee8ffb12691da2affa5f062dbb01dfaa763d",
   "sourceRepository": "modelverse2/amanager"
 }
