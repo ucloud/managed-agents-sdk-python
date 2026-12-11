@@ -26,6 +26,7 @@ from urllib.parse import quote
 from typing import Any, Tuple, Optional, List, Dict, Union
 from pydantic import SecretStr
 
+from ucloud_managed_agents._version import __version__
 from ucloud_managed_agents.configuration import Configuration
 from ucloud_managed_agents.api_response import ApiResponse, T as ApiResponseT
 import ucloud_managed_agents.models
@@ -91,7 +92,7 @@ class ApiClient:
             self.default_headers[header_name] = header_value
         self.cookie = cookie
         # Set default User-Agent.
-        self.user_agent = 'OpenAPI-Generator/1.0.0a8/python'
+        self.user_agent = f'OpenAPI-Generator/{__version__}/python'
         self.client_side_validation = configuration.client_side_validation
 
     def close(self):

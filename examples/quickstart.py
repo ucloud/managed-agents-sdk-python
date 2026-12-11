@@ -1,5 +1,5 @@
 """Generated SDK quickstart: persist write keys/results before sending; resume a persisted input.
-Install the preview checkout/wheel first. Set MANAGED_AGENTS_API_URL / MANAGED_AGENTS_API_KEY.
+Install ucloud-managed-agents first. Set MANAGED_AGENTS_API_URL / MANAGED_AGENTS_API_KEY.
 """
 import json
 import os

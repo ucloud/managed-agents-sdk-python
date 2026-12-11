@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.0.0a8"
+from ucloud_managed_agents._version import __version__
 
 # Define package exports
 __all__ = [

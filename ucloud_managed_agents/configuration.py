@@ -25,6 +25,8 @@ from typing_extensions import NotRequired, Self
 import urllib3
 
 
+from ucloud_managed_agents._version import __version__
+
 JSON_SCHEMA_VALIDATION_KEYWORDS = {
     'multipleOf', 'maximum', 'exclusiveMaximum',
     'minimum', 'exclusiveMinimum', 'maxLength',
@@ -587,8 +589,8 @@ conf = ucloud_managed_agents.Configuration(
                "OS: {env}\n"\
                "Python Version: {pyversion}\n"\
                "Version of the API: mvpp-public-v1-draft.1\n"\
-               "SDK Package Version: 1.0.0a8".\
-               format(env=sys.platform, pyversion=sys.version)
+               "SDK Package Version: {sdkversion}".\
+               format(env=sys.platform, pyversion=sys.version, sdkversion=__version__)
 
     def get_host_settings(self) -> List[HostSetting]:
         """Gets an array of host settings

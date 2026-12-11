@@ -26,38 +26,69 @@ jobs:
           python-version: "3.11"
       - name: Install packaging tools
         run: python -m pip install build==1.3.0 twine==6.2.0
-      - name: Verify tag, branch and package identity
+      - name: Read the version from the pushed tag
         id: source
         run: |
           python - <<'PY'
           import os
           import re
+          import subprocess
           import tomllib
-          from packaging.version import Version
 
           tag = os.environ["GITHUB_REF_NAME"]
-          match = re.fullmatch(r"v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-alpha\.[1-9][0-9]*)?", tag)
+          number = r"(?:0|[1-9][0-9]*)"
+          match = re.fullmatch(rf"v({number}\.{number}\.{number})(?:-alpha\.([1-9][0-9]*))?", tag)
           if not match:
-              raise SystemExit("Expected a stable or alpha SDK tag")
+              raise SystemExit("Expected a stable (vX.Y.Z) or alpha (vX.Y.Z-alpha.N) SDK tag")
+          base, serial = match.groups()
           with open("pyproject.toml", "rb") as stream:
               project = tomllib.load(stream)["project"]
-          if project["name"] != "ucloud-managed-agents" or project["version"] != str(Version(tag)):
-              raise SystemExit("Tag does not match the official package metadata")
+          if project["name"] != "ucloud-managed-agents" or project.get("dynamic") != ["version"]:
+              raise SystemExit("Unexpected package metadata")
+          if not serial:
+              tags = subprocess.check_output(["git", "tag", "--points-at", "HEAD"], text=True).splitlines()
+              if not any(re.fullmatch(rf"v{re.escape(base)}-alpha\.[1-9][0-9]*", item) for item in tags):
+                  raise SystemExit(f"{tag} must be on a commit that already has a v{base}-alpha.N tag")
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              print("branch=" + ("dev" if match.group(4) else "main"), file=output)
+              print("version=" + base + (f"a{serial}" if serial else ""), file=output)
           PY
-      - name: Require successful SDK verification on the source branch
+      - name: Require successful SDK verification on dev
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_BRANCH: ${{ steps.source.outputs.branch }}
         run: |
           sha=$(git rev-parse HEAD)
-          git merge-base --is-ancestor "$sha" "refs/remotes/origin/$RELEASE_BRANCH"
+          git merge-base --is-ancestor "$sha" refs/remotes/origin/dev
           gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs" \
-            -f branch="$RELEASE_BRANCH" -f event=push -f head_sha="$sha" -f status=success \
+            -f branch=dev -f event=push -f head_sha="$sha" -f status=success \
             --jq '.total_count' | awk '$1 > 0 { found=1 } END { exit !found }'
+      # A commit can have an alpha and a stable tag, so the version comes from the pushed tag and not from Git.
       - name: Build wheel and source distribution
+        env:
+          SETUPTOOLS_SCM_PRETEND_VERSION: ${{ steps.source.outputs.version }}
         run: python -m build
+      - name: Require the tag version in both distributions
+        env:
+          VERSION: ${{ steps.source.outputs.version }}
+        run: |
+          python - <<'PY'
+          import os
+          import tarfile
+          import zipfile
+          from email import message_from_bytes
+          from pathlib import Path
+
+          version = os.environ["VERSION"]
+          name = f"ucloud_managed_agents-{version}"
+          wheel, sdist = Path(f"dist/{name}-py3-none-any.whl"), Path(f"dist/{name}.tar.gz")
+          if set(Path("dist").iterdir()) != {wheel, sdist}:
+              raise SystemExit(f"Expected only the {version} wheel and source distribution")
+          with zipfile.ZipFile(wheel) as archive:
+              metadata = [archive.read(f"{name}.dist-info/METADATA")]
+          with tarfile.open(sdist) as archive:
+              metadata.append(archive.extractfile(f"{name}/PKG-INFO").read())
+          if any(message_from_bytes(item)["Version"] != version for item in metadata):
+              raise SystemExit(f"The distributions are not version {version}")
+          PY
       - name: Check distribution metadata
         run: python -m twine check dist/*
       - name: Test installed wheel against loopback fixtures
