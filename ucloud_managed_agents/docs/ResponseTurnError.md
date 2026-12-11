@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **code** | **str** |  | [optional] 
 **message** | **str** |  | 
 **retry_status** | [**EventSessionErrorErrorRetryStatus**](EventSessionErrorErrorRetryStatus.md) |  | 
+**mcp_server_name** | **str** |  | [optional] 
 **details** | **Dict[str, Optional[object]]** |  | [optional] 
 
 ## Example

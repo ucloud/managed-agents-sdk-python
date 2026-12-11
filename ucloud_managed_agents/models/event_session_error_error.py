@@ -32,8 +32,9 @@ class EventSessionErrorError(BaseModel):
     code: Optional[StrictStr] = None
     message: StrictStr
     retry_status: EventSessionErrorErrorRetryStatus
+    mcp_server_name: Optional[StrictStr] = None
     details: Optional[Dict[str, Any]] = None
-    __properties: ClassVar[List[str]] = ["type", "code", "message", "retry_status", "details"]
+    __properties: ClassVar[List[str]] = ["type", "code", "message", "retry_status", "mcp_server_name", "details"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -93,6 +94,7 @@ class EventSessionErrorError(BaseModel):
             "code": obj.get("code"),
             "message": obj.get("message"),
             "retry_status": EventSessionErrorErrorRetryStatus.from_dict(obj["retry_status"]) if obj.get("retry_status") is not None else None,
+            "mcp_server_name": obj.get("mcp_server_name"),
             "details": obj.get("details")
         })
         return _obj
