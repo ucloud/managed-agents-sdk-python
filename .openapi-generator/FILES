@@ -9,6 +9,7 @@ pyproject.toml
 tests/test_protocol.py
 tests/test_stream.py
 ucloud_managed_agents/__init__.py
+ucloud_managed_agents/_version.py
 ucloud_managed_agents/api/__init__.py
 ucloud_managed_agents/api/agents_api.py
 ucloud_managed_agents/api/environments_api.py
